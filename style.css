@@ -1,0 +1,311 @@
+/* ========== GOOGLE FONT IMPORT ========== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+/* ========== GLOBAL RESET AND BASE STYLES ========== */
+* {
+  margin: 0; /* Remove default margin */
+  padding: 0; /* Remove default padding */
+  box-sizing: border-box; /* Include border and padding in width/height */
+  font-family: "Poppins", sans-serif; /* Set default font */
+}
+
+/* ========== HEADER ========== */
+header {
+  width: 100%; /* Full width */
+  max-width: 100%; /* Prevent overflow */
+  padding-left: 100px; /* Add space from left */
+  height: 50px; /* Fixed header height */
+  display: flex; /* Flex layout for nav items */
+  align-items: center; /* Vertically center items */
+  position: relative; /* Position relative for stacking */
+  z-index: 1000; /* Keep above other content */
+}
+
+/* HEADER NAV LINKS */
+header nav a {
+  color: #f1f1f1; /* Light gray link color */
+  margin-right: 5px; /* Space between links */
+  padding: 5px 10px; /* Clickable padding */
+  font-size: 16px; /* Text size */
+  transition: 0.2s; /* Smooth hover effect */
+  text-decoration: none; /* Remove underline */
+}
+
+/* ACTIVE NAV LINK */
+a.active {
+  background: #3a7d44; /* Dark green background */
+  border-radius: 2px; /* Rounded corners */
+}
+
+/* HOVER NAV LINK */
+a:hover {
+  background: #3a7d44; /* Same as active on hover */
+  border-radius: 2px;
+}
+
+/* ========== CAROUSEL WRAPPER ========== */
+.carousel {
+  width: 100vw; /* Full viewport width */
+  height: 100vh; /* Full viewport height */
+  margin-top: -50px; /* Pull carousel under header */
+  overflow: hidden; /* Hide overflow content */
+  position: relative; /* Container for absolute children */
+}
+
+/* ========== CAROUSEL ITEMS (.item inside .list) ========== */
+.carousel .list .item {
+  width: 180px; /* Default width */
+  height: 250px; /* Default height */
+  position: absolute; /* Stack items */
+  top: 80%; /* Start from lower part */
+  transform: translateY(-70%); /* Move upwards into view */
+  left: 70%; /* Start off to the right */
+  border-radius: 20px; /* Rounded corners */
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3); /* Soft drop shadow */
+  background-position: center; /* Center background image */
+  background-size: cover; /* Cover entire element */
+  z-index: 100; /* Above other elements */
+  transition: 1s; /* Smooth transition */
+}
+
+/* FIRST TWO ITEMS (Full Screen) */
+.carousel .list .item:nth-child(1),
+.carousel .list .item:nth-child(2) {
+  top: 0; /* Full screen top */
+  left: 0; /* Full screen left */
+  transform: translate(0, 0); /* No offset */
+  border-radius: 0; /* Remove roundness */
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+}
+
+/* 3rd ITEM POSITION */
+.carousel .list .item:nth-child(3) {
+  left: 67%;
+}
+
+/* 4th ITEM POSITION */
+.carousel .list .item:nth-child(4) {
+  left: calc(67% + 200px);
+}
+
+/* 5th ITEM POSITION */
+.carousel .list .item:nth-child(5) {
+  left: calc(67% + 400px);
+}
+
+/* 6th ITEM POSITION */
+.carousel .list .item:nth-child(6) {
+  left: calc(67% + 600px);
+}
+
+/* ITEMS BEYOND 6 - HIDDEN */
+.carousel .list .item:nth-child(n + 7) {
+  left: calc(67% + 800px);
+  opacity: 0; /* Fully hidden */
+}
+
+/* ========== CONTENT INSIDE CAROUSEL ITEM ========== */
+.list .item .content {
+  position: absolute; /* Position within item */
+  top: 50%; /* Vertically center */
+  left: 100px; /* Align from left */
+  transform: translateY(-50%); /* Adjust vertical centering */
+  width: 400px; /* Width of content box */
+  text-align: left; /* Left align text */
+  color: #fefefe; /* Light text */
+  display: block; /* Always shown */
+  opacity: 0; /* Initially hidden */
+  transition: opacity 0.5s ease; /* Fade-in transition */
+}
+
+/* ACTIVE ITEM CONTENT VISIBLE */
+.list .item.active .content {
+  opacity: 1; /* Show content */
+}
+
+/* ========== TITLE TEXT (.title inside .content) ========== */
+.content .title {
+  font-size: 100px; /* Very large */
+  text-transform: uppercase; /* All caps */
+  color: #3a7d44; /* Dark green */
+  font-weight: bold; /* Heavy text */
+  line-height: 1; /* Compact */
+  opacity: 0; /* Hidden initially */
+  animation: animate 1s ease-in-out 0.3s 1 forwards; /* Animate in */
+}
+
+/* ========== BIRD NAME (.name inside .content) ========== */
+.content .name {
+  font-size: 100px; /* Large */
+  text-transform: uppercase; /* All caps */
+  font-weight: bold; /* Heavy */
+  line-height: 1; /* Compact */
+  text-shadow: 3px 4px 4px rgba(255, 255, 255, 0.8); /* White shadow */
+  opacity: 0; /* Initially hidden */
+  animation: animate 1s ease-in-out 0.6s 1 forwards; /* Delayed entrance */
+}
+
+/* ========== DESCRIPTION (.des inside .content) ========== */
+.content .des {
+  margin-top: 10px; /* Space above */
+  margin-bottom: 20px; /* Space below */
+  font-size: 18px; /* Readable */
+  margin-left: 5px; /* Small indent */
+  opacity: 0; /* Hidden */
+  animation: animate 1s ease-in-out 0.9s 1 forwards; /* Staggered */
+}
+
+/* ========== BUTTON CONTAINER (.btn inside .content) ========== */
+.content .btn {
+  margin-left: 5px; /* Small indent */
+  opacity: 0; /* Hidden */
+  animation: animate 1s ease-in-out 1.2s 1 forwards; /* Last to appear */
+}
+
+/* ========== BUTTONS INSIDE .btn ========== */
+.content .btn button {
+  padding: 10px 20px; /* Spacing inside */
+  border: none; /* Remove default border */
+  cursor: pointer; /* Pointer cursor */
+  font-size: 16px; /* Medium text */
+  border: 2px solid #fff; /* White border */
+}
+
+/* FIRST BUTTON (See More) */
+.content .btn button:nth-child(1) {
+  margin-right: 15px; /* Space to right */
+}
+
+/* SECOND BUTTON (Subscribe) */
+.content .btn button:nth-child(2) {
+  background: transparent; /* Clear background */
+  color: #3a7d44; /* Green text */
+  border: 2px solid #fff; /* White border */
+  transition: 0.3s; /* Smooth hover */
+}
+
+/* HOVER STATE FOR SUBSCRIBE BUTTON */
+.content .btn button:nth-child(2):hover {
+  background-color: #3a7d44; /* Green background */
+  color: #fff; /* White text */
+  border-color: #3a7d44; /* Green border */
+}
+
+/* ========== ANIMATION KEYFRAMES ========== */
+@keyframes animate {
+  from {
+    opacity: 0; /* Start hidden */
+    transform: translateY(100px); /* Slide up */
+  }
+  to {
+    opacity: 1; /* End visible */
+    transform: translateY(0); /* Final position */
+  }
+}
+
+/* APPLY ANIMATION TO ALL CHILDREN OF ACTIVE CONTENT */
+.list .item.active .content > * {
+  animation: animate 1s ease forwards; /* Play once */
+}
+
+/* ========== NAVIGATION ARROWS ========== */
+.arrows {
+  position: absolute; /* Float above carousel */
+  top: 80%; /* Lower on screen */
+  right: 52%; /* Shifted left */
+  z-index: 100; /* Above carousel */
+  width: 300px; /* Max width */
+  max-width: 30%; /* Responsive cap */
+  display: flex; /* Align buttons */
+  gap: 10px; /* Space between */
+  align-items: center; /* Vertically aligned */
+}
+
+/* INDIVIDUAL ARROW BUTTONS */
+.arrows button {
+  width: 50px; /* Square */
+  height: 50px;
+  border-radius: 50%; /* Circle */
+  background-color: #3a7d44; /* Green background */
+  color: #fff; /* White icon */
+  border: none; /* No border */
+  outline: none; /* Remove outline */
+  font-size: 16px; /* Icon size */
+  font-family: monospace; /* Style font */
+  font-weight: bold; /* Bold */
+  transition: 0.5s; /* Smooth hover */
+  cursor: pointer; /* Pointer */
+}
+
+/* HOVER EFFECT FOR ARROWS */
+.arrows button:hover {
+  background: #fff; /* White background */
+  color: #000; /* Black icon */
+}
+
+/* ========== TIME BAR (.timeRunning inside .carousel) ========== */
+.carousel .timeRunning {
+  position: absolute; /* Position over top */
+  z-index: 1000; /* On top */
+  width: 0%; /* Start empty */
+  height: 4px; /* Thin line */
+  background-color: #3a7d44; /* Green progress */
+  left: 0; /* Start left */
+  top: 0; /* Top of screen */
+  animation: runningTime 7s linear 1 forwards; /* Fill over time */
+}
+
+/* KEYFRAME: RUNNING TIME */
+@keyframes runningTime {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ========== RESPONSIVE STYLES ========== */
+
+/* MEDIUM SCREENS (≤ 999px) */
+@media screen and (max-width: 999px) {
+  header {
+    padding-left: 50px; /* Less space on left */
+  }
+
+  .list .item .content {
+    left: 50px; /* Shift content left */
+  }
+
+  .content .title,
+  .content .name {
+    font-size: 70px; /* Smaller text */
+  }
+
+  .content .des {
+    font-size: 16px; /* Smaller description */
+  }
+}
+
+/* SMALL SCREENS (≤ 690px) */
+@media screen and (max-width: 690px) {
+  header nav a {
+    font-size: 14px; /* Smaller nav links */
+    margin-right: 0; /* Remove spacing */
+  }
+
+  .list .item .content {
+    top: 40%; /* Lower on screen */
+  }
+
+  .content .title,
+  .content .name {
+    font-size: 45px; /* Smaller heading */
+  }
+
+  .content .btn button {
+    padding: 10px 15px; /* Tighter buttons */
+    font-size: 14px; /* Smaller font */
+  }
+}
